@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camel Desert Race</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game"></div>
+
+  <script src="utils.js"></script>
+  <script src="Game.js"></script>
+  <script src="StateManager.js"></script>
+  <script src="InputSystem.js"></script>
+  <script src="MovementSystem.js"></script>
+  <script src="CollisionSystem.js"></script>
+  <script src="SpawnSystem.js"></script>
+  <script src="TimerSystem.js"></script>
+  <script src="Player.js"></script>
+  <script src="Obstacle.js"></script>
+  <script src="Pickup.js"></script>
+  <script src="Renderer.js"></script>
+  <script src="UI.js"></script>
+
+  <script>
+    const game = new Game();
+    game.start();
+
+    function gameLoop(timestamp) {
+      game.update(timestamp);
+      requestAnimationFrame(gameLoop);
+    }
+
+    gameLoop();
+  </script>
+</body>
+</html>
